@@ -1,0 +1,18 @@
+## [<%= version %>] - <%= date %>
+<% unless breaking_commits.empty? %>
+
+### Breaking Changes
+<% breaking_commits.each do |c| -%>
+- <%= c.scope ? "**#{c.scope}:** " : "" %><%= c.description %> (`<%= c.sha %>`)
+<% end -%>
+<% end -%>
+<% { "feat" => "Features", "fix" => "Bug Fixes", "chore" => "Chores" }.each do |type_key, label| -%>
+<% list = grouped[type_key] || [] -%>
+<% unless list.empty? %>
+
+### <%= label %>
+<% list.each do |c| -%>
+- <%= c.scope ? "**#{c.scope}:** " : "" %><%= c.description %> (`<%= c.sha %>`)
+<% end -%>
+<% end -%>
+<% end -%>
