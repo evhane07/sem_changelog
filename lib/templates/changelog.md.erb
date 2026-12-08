@@ -6,9 +6,18 @@
 - <%= c.scope ? "**#{c.scope}:** " : "" %><%= c.description %> (`<%= c.sha %>`)
 <% end -%>
 <% end -%>
-<% { "feat" => "Features", "fix" => "Bug Fixes", "chore" => "Chores" }.each do |type_key, label| -%>
+<% {
+  "feat" => "Features",
+  "fix" => "Bug Fixes",
+  "perf" => "Performance",
+  "refactor" => "Refactoring",
+  "docs" => "Documentation",
+  "test" => "Tests",
+  "chore" => "Chores",
+  "other" => "Other Changes"
+}.each do |type_key, label| -%>
 <% list = grouped[type_key] || [] -%>
-<% unless list.empty? %>
+<% unless list.empty? -%>
 
 ### <%= label %>
 <% list.each do |c| -%>
