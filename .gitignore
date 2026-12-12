@@ -3,3 +3,9 @@
 /.bundle/
 /vendor/bundle
 *.gem
+grep -qxF '*.gem' .gitignore || echo '*.gem' >> .gitignore
+git add .gitignore LICENSE .github/
+git commit -m "chore(github): add MIT license, community templates, and CI workflow"
+git checkout develop
+git merge --no-ff feature/github-setup
+git branch -d feature/github-setup

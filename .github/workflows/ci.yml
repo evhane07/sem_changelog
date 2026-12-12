@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies for rugged
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake pkg-config libssl-dev zlib1g-dev \
+            libgit2-dev libjitterentropy3-dev libzstd-dev
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Run Minitest suite
+        run: bundle exec ruby test/sem_changelog_test.rb
+
+      - name: Verify gem build
+        run: |
+          gem build sem_changelog.gemspec
+          rm -f *.gem
